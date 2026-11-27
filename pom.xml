@@ -101,6 +101,14 @@
         <version>5.5.0</version>
         <scope>test</scope>
     </dependency>
+
+    <dependency>
+        <groupId>com.networknt</groupId>
+        <artifactId>json-schema-validator</artifactId>
+        <version>1.0.87</version>
+        <scope>test</scope>
+    </dependency>
+
     
     <dependency>
         <groupId>org.mockito</groupId>

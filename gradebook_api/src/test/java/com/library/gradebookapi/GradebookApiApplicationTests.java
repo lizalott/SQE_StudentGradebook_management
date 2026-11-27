@@ -1,4 +1,4 @@
-package com.library.gradebook_api;
+package com.library.gradebookapi;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

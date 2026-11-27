@@ -1,4 +1,4 @@
-package com.library.gradebook_api;
+package com.library.gradebookapi;
 
 import java.util.List;
 import java.util.Map;

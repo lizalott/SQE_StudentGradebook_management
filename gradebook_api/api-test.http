@@ -1,0 +1,114 @@
+@baseUrl = http://localhost:8080
+
+### ==========================================
+### TASK 2: MANUAL EXPLORATION (Positive Paths)
+### ==========================================
+
+### 1. POST /students (Success - 201 Created)
+# Expect: 201 Created
+POST {{baseUrl}}/students
+Content-Type: application/json
+
+{
+  "studentId": "STU-001",
+  "name": "liza lott"
+}
+
+### 2. GET /students (List all - 200 OK)
+# Expect: 200 OK, returns an array with STU-001
+GET {{baseUrl}}/students
+
+### 3. GET /students/STU-001 (Get single - 200 OK)
+# Expect: 200 OK
+GET {{baseUrl}}/students/STU-001
+
+### 4. POST /students/STU-001/scores (Add score - 200 OK)
+# Expect: 200 OK, scores array updated
+POST {{baseUrl}}/students/STU-001/scores
+Content-Type: application/json
+
+{
+  "score": 85.5
+}
+
+### 5. GET /students/STU-001/average (Get average - 200 OK)
+# Expect: 200 OK, average should be 85.5
+GET {{baseUrl}}/students/STU-001/average
+
+
+### ==========================================
+### TASK 2: MANUAL EXPLORATION (Invalid Paths)
+### ==========================================
+
+### 6. GET /students/UNKNOWN (Invalid - 404 Not Found)
+# Expect: 404 Not Found
+GET {{baseUrl}}/students/UNKNOWN
+
+### 7. POST /students (Invalid - Missing Name - 400 Bad Request)
+# Expect: 400 Bad Request (Name is required)
+POST {{baseUrl}}/students
+Content-Type: application/json
+
+{
+  "studentId": "STU-002"
+}
+
+### 8. POST /students/STU-001/scores (Invalid - Wrong Type - 400 Bad Request)
+# Expect: 400 Bad Request (Score must be a number)ApiPositiveTest.java
+POST {{baseUrl}}/students/STU-001/scores
+Content-Type: application/json
+
+{
+  "score": "ninety"
+}
+
+### 9. POST /students/STU-001/scores (Invalid - Out of Bounds - 400 Bad Request)
+# Expect: 400 Bad Request (Score out of bounds)
+POST {{baseUrl}}/students/STU-001/scores
+Content-Type: application/json
+
+{
+  "score": 105.0
+}
+
+
+### ==========================================
+### TASK 4: BOUNDARY VALUES & LIMITS
+### ==========================================
+
+### 10. POST /students (Setup for 6-score limit test)
+# Expect: 201 Created
+POST {{baseUrl}}/students
+Content-Type: application/json
+
+{
+  "studentId": "STU-003",
+  "name": "attiqa Limit"
+}
+
+### 11. Add 6th Score
+# Expect: 200 OK (This is the 6th score)
+POST {{baseUrl}}/students/STU-003/scores
+Content-Type: application/json
+
+{
+  "score": 90.0
+}
+
+### 12. Add 7th Score (Boundary Fail - 400 Bad Request)
+# Expect: 400 Bad Request (Maximum of 6 scores allowed)
+POST {{baseUrl}}/students/STU-003/scores
+Content-Type: application/json
+
+{
+  "score": 90.0
+}
+
+
+### ==========================================
+### TASK 5: SCHEMA & CONTRACT EXPLORATION
+### ==========================================
+
+### 13. GET /students (Schema Check)
+# Ensure this does NOT return an unexpected "averageScore" field.
+GET {{baseUrl}}/students
